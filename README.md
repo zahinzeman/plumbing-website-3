@@ -44,12 +44,23 @@ Required variables:
 
 ### 3. Apply Database Schema & Storage Policies
 
-Run [supabase/migrations/0001_coreplumb_cms.sql](supabase/migrations/0001_coreplumb_cms.sql) in your Supabase project's **SQL Editor**, or via the Supabase CLI:
+Run [supabase/migrations/20261201180000_coreplumb_cms.sql](supabase/migrations/20261201180000_coreplumb_cms.sql) in your Supabase project's **SQL Editor**, or via the Supabase CLI:
 
 ```bash
 npx supabase link --project-ref <your-project-ref>
 npx supabase db push
 ```
+
+### Automatic Supabase Sync on GitHub Push
+
+A GitHub Actions workflow is included at [.github/workflows/supabase-deploy.yml](.github/workflows/supabase-deploy.yml). Whenever you push changes under `supabase/migrations/**` to `main`, it automatically runs `supabase db push` against your Supabase project.
+
+Add these **Repository Secrets** in GitHub (**Settings → Secrets and variables → Actions**):
+- `SUPABASE_ACCESS_TOKEN` — personal access token from **Supabase Account → Access Tokens**
+- `SUPABASE_PROJECT_ID` — your project ref (e.g. `kifizrfrzlpxypeibitb`)
+- `SUPABASE_DB_PASSWORD` — your Postgres database password
+
+*(Optional, if you want to trigger `npm run seed` manually from the Actions tab: also add `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.)*
 
 ### 4. Seed Content, Images & First Admin User
 
