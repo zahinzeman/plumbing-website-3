@@ -310,11 +310,11 @@
       from { transform: scale(1.06); }
       to { transform: scale(1); }
     }
-    /* Optional neutral darkness layer (0% default per client spec; NO blue gradient) */
+    /* Neutral black overlay (0-60% CMS slider range; NO blue gradient) */
     .hero-darkness-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0);
+      background: rgba(0, 0, 0, 0.45);
       pointer-events: none;
       z-index: 1;
     }
