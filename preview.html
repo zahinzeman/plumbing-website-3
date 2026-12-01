@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorePlumb | Licensed Plumbers &amp; Handyman Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-blue: #1C6BCF;
+      --primary-blue-hover: #02449C;
+      --deep-navy: #002454;
+      --heading-ink: #071312;
+      --body-grey: #5E6870;
+      --muted-grey: #8A8A8A;
+      --light-blue-btn: #B8D7FF;
+      --light-blue-btn-hover: #A3CBFF;
+      --tint-10: rgba(28, 107, 207, 0.10);
+      --glass-white: rgba(255, 255, 255, 0.20);
+      --glass-white-hover: rgba(255, 255, 255, 0.28);
+      --star-yellow: #F0B429;
+      --footer-divider: rgba(187, 221, 255, 0.05);
+      --error-red: #E5484D;
+      --font-sans: 'Google Sans Flex', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      font-family: var(--font-sans);
+      color: var(--heading-ink);
+      background: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #FFFFFF;
+      color: var(--heading-ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1072px;
+      margin: 0 auto;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--primary-blue-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary .arrow-icon {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--light-blue-btn);
+      color: var(--primary-blue);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--light-blue-btn-hover);
+    }
+    .btn-secondary .arrow-icon {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+    .btn-secondary:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 100;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      padding: 0 24px;
+    }
+    .navbar.scrolled {
+      background: #FFFFFF;
+      border-bottom-color: rgba(0, 36, 84, 0.06);
+    }
+    .navbar-inner {
+      max-width: 1072px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.32px;
+      transition: color 0.25s ease;
+      flex-shrink: 0;
+    }
+    .navbar.scrolled .brand {
+      color: var(--primary-blue);
+    }
+    .brand svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      transition: opacity 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      opacity: 0.72;
+    }
+    .navbar.scrolled .nav-links a {
+      color: var(--deep-navy);
+    }
+    .navbar.scrolled .nav-links a:hover {
+      opacity: 1;
+      color: var(--primary-blue);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .nav-phone {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: opacity 0.2s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-phone:hover {
+      opacity: 0.75;
+    }
+    .navbar.scrolled .nav-phone {
+      color: var(--deep-navy);
+    }
+    .navbar.scrolled .nav-phone:hover {
+      opacity: 1;
+      color: var(--primary-blue);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #FFFFFF;
+      padding: 8px;
+      border-radius: 8px;
+      transition: color 0.25s ease;
+    }
+    .navbar.scrolled .mobile-toggle {
+      color: var(--deep-navy);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(0, 36, 84, 0.08);
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 99;
+      box-shadow: 0 20px 40px rgba(0, 36, 84, 0.12);
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer a.drawer-link {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--deep-navy);
+      padding: 6px 0;
+    }
+    .mobile-drawer .drawer-phone {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      padding-top: 8px;
+      border-top: 1px solid #EEF1F5;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0F233A;
+      padding: 112px 24px 48px;
+    }
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      animation: heroZoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+    /* Optional neutral darkness layer (0% default per client spec; NO blue gradient) */
+    .hero-darkness-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1072px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-left {
+      width: 100%;
+      max-width: 472px;
+    }
+
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-anim-1 { animation-delay: 0.1s; }
+    .hero-anim-2 { animation-delay: 0.2s; }
+    .hero-anim-3 { animation-delay: 0.3s; }
+    .hero-anim-form {
+      opacity: 0;
+      transform: translateY(32px);
+      animation: fadeUpForm 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUpForm {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Trust Badge */
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 344px;
+      max-width: 100%;
+      min-height: 69px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--glass-white);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease;
+    }
+    .trust-badge:hover {
+      background: var(--glass-white-hover);
+    }
+    .trust-badge-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .trust-avatars {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .trust-avatars img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      background: #D9E6F7;
+    }
+    .trust-avatars img + img {
+      margin-left: -16px;
+    }
+    .trust-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+    .trust-stars {
+      color: var(--star-yellow);
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+    .trust-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .trust-arrow-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+    }
+    .trust-arrow-box svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+    .trust-badge:hover .trust-arrow-box svg {
+      transform: translate(2px, -2px);
+    }
+
+    .hero-h1 {
+      margin-top: 16px;
+      font-size: 48px;
+      line-height: 0.96;
+      font-weight: 700;
+      letter-spacing: -1.92px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hero-p {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 22.4px;
+      font-weight: 400;
+      color: #FFFFFF;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Quote Form Card */
+    .quote-card {
+      width: 472px;
+      max-width: 100%;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 36, 84, 0.18);
+      flex-shrink: 0;
+    }
+    .quote-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 48px;
+    }
+    .quote-tab {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #EEF1F5;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted-grey);
+      cursor: pointer;
+      transition: color 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quote-tab[aria-selected="true"] {
+      color: var(--primary-blue);
+      border-bottom-color: transparent;
+    }
+    .quote-tab-indicator {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      background: var(--tint-10);
+      border-bottom: 2px solid var(--primary-blue);
+      z-index: 1;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quote-tab-indicator.commercial {
+      transform: translateX(100%);
+    }
+
+    .quote-body {
+      padding: 24px 16px 16px;
+    }
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--heading-ink);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .field-control {
+      width: 100%;
+      height: 48px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--tint-10);
+      border: 1px solid transparent;
+      font-size: 14px;
+      line-height: 1.2em;
+      font-weight: 400;
+      color: var(--deep-navy);
+      caret-color: var(--deep-navy);
+      outline: none;
+      transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .field-control::placeholder {
+      color: var(--muted-grey);
+    }
+    .field-control:focus {
+      border-color: var(--primary-blue);
+    }
+    .field-control:focus-visible {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(28, 107, 207, 0.18);
+    }
+    .field-control.invalid {
+      border-color: var(--error-red);
+    }
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap select {
+      appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    .select-wrap select.placeholder-selected {
+      color: var(--muted-grey);
+    }
+    .select-wrap select option {
+      color: #000000;
+    }
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+    }
+    .field-error {
+      font-size: 12px;
+      color: var(--error-red);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .honeypot-wrap {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .quote-submit {
+      width: 100%;
+      height: 48px;
+      background: var(--primary-blue);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+      transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+    .quote-submit:hover:not(:disabled) {
+      background: var(--primary-blue-hover);
+    }
+    .quote-submit:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .quote-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .quote-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      min-height: 290px;
+      animation: fadeIn 0.3s ease;
+    }
+    .quote-success.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .check-circle-svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+    .check-circle-path {
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      animation: drawStroke 0.55s ease forwards;
+    }
+    .check-tick-path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawStroke 0.35s ease 0.35s forwards;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    .quote-success h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 8px;
+    }
+    .quote-success p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--body-grey);
+      max-width: 320px;
+      margin-bottom: 20px;
+    }
+    .quote-reset-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .quote-reset-btn:hover {
+      background: var(--tint-10);
+    }
+
+    /* Choose Us Section */
+    .about-section {
+      background: #FFFFFF;
+      padding: 120px 24px;
+    }
+    .about-inner {
+      max-width: 1072px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      min-height: 660px;
+    }
+    .about-left {
+      width: 100%;
+      max-width: 472px;
+    }
+    .section-h2 {
+      font-size: 40px;
+      line-height: 42px;
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      color: var(--heading-ink);
+    }
+    .about-p {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 22.4px;
+      color: var(--body-grey);
+      max-width: 400px;
+    }
+    .about-checklist {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+    .about-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--deep-navy);
+      line-height: 1.4;
+    }
+    .about-checklist svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .about-cta {
+      margin-top: 32px;
+    }
+
+    .about-right {
+      position: relative;
+      width: 529px;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+    .about-photo {
+      width: 529px;
+      max-width: 100%;
+      height: 660px;
+      object-fit: cover;
+      border-radius: 32px;
+      display: block;
+      background: #E8EDF4;
+    }
+    .stat-card {
+      position: absolute;
+      width: 197px;
+      height: 214px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 0 0 6px #E6F0FC, 0 18px 40px rgba(0, 36, 84, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    .stat-card-top {
+      top: -76px;
+      right: -25px;
+    }
+    .stat-card-bottom {
+      left: -88px;
+      bottom: -30px;
+      animation-delay: -2s;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .stat-card svg {
+      width: 48px;
+      height: 48px;
+      color: var(--primary-blue);
+    }
+    .stat-value {
+      font-size: 70px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--primary-blue);
+      letter-spacing: -2px;
+    }
+    .stat-label {
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-top: 6px;
+    }
+
+    /* Services Section */
+    .services-section {
+      background: var(--primary-blue);
+      padding: 120px 64px;
+    }
+    .services-header {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .services-header .section-h2 {
+      color: #FFFFFF;
+    }
+    .services-header p {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 22.4px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .services-grid {
+      max-width: 1200px;
+      margin: 64px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .service-tile {
+      position: relative;
+      height: 200px;
+      background: #145BB6;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+    .service-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(117deg, #4A97FD 0%, #02449C 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+    .service-tile:hover::before {
+      opacity: 1;
+    }
+    .service-tile > * {
+      position: relative;
+      z-index: 1;
+    }
+    .service-tile-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .service-tile-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .service-tile:hover .service-tile-icon {
+      transform: scale(1.08);
+    }
+    .service-tile-title {
+      font-size: 24px;
+      line-height: 25.2px;
+      font-weight: 700;
+      letter-spacing: -0.72px;
+      color: #FFFFFF;
+    }
+    .service-tile-desc {
+      font-size: 16px;
+      line-height: 19.2px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 250px;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      background: #FFFFFF;
+      padding: 120px 0;
+    }
+    .testimonials-header {
+      max-width: 600px;
+      margin: 0 auto 56px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.96px;
+      text-transform: uppercase;
+      color: var(--primary-blue);
+      margin-bottom: 12px;
+    }
+    .testimonials-subtitle {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 500;
+      color: var(--body-grey);
+    }
+
+    .marquee-window {
+      max-width: 1072px;
+      margin: 0 auto;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8.2%, #000 91%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8.2%, #000 91%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 24px;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+    .marquee-left {
+      animation: marqueeLeft 110s linear infinite;
+    }
+    .marquee-right {
+      animation: marqueeRight 110s linear infinite;
+    }
+    .marquee-row:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .testimonial-card {
+      width: 341px;
+      height: 208px;
+      background: #FFFFFF;
+      border: 1px solid #E9EDF2;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .testimonial-stars {
+      color: var(--star-yellow);
+      font-size: 14px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .testimonial-quote {
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 500;
+      color: var(--body-grey);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-author img {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading-ink);
+      line-height: 1.3;
+    }
+    .testimonial-source {
+      font-size: 12px;
+      color: var(--muted-grey);
+      line-height: 1.3;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      position: relative;
+      width: 100%;
+      min-height: 449px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 64px 24px;
+    }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 107, 207, 0.90);
+      z-index: 1;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1072px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 321px;
+    }
+    .cta-figure {
+      position: absolute;
+      left: 9px;
+      bottom: -64px;
+      width: 372px;
+      height: 389px;
+      object-fit: contain;
+      object-position: bottom;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-figure.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .cta-content {
+      width: 100%;
+      max-width: 611px;
+      color: #FFFFFF;
+    }
+    .cta-content .section-h2 {
+      color: #FFFFFF;
+    }
+    .cta-p {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 22.4px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 400px;
+    }
+    .cta-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-call-card {
+      width: 228px;
+      height: 74px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      transition: background 0.2s ease;
+    }
+    .cta-call-card:hover {
+      background: rgba(255, 255, 255, 0.10);
+    }
+    .cta-call-card svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .cta-call-label {
+      font-size: 14px;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .cta-call-number {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .cta-or {
+      font-size: 14px;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .cta-quote-btn {
+      width: 228px;
+      height: 74px;
+      background: var(--light-blue-btn);
+      color: var(--primary-blue);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .cta-quote-btn:hover {
+      background: var(--light-blue-btn-hover);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: #FFFFFF;
+      padding: 100px 24px;
+    }
+    .faq-inner {
+      max-width: 1072px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .faq-left {
+      width: 100%;
+      max-width: 515px;
+      position: sticky;
+      top: 120px;
+    }
+    .faq-left p {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 22.4px;
+      color: var(--body-grey);
+      max-width: 400px;
+    }
+    .faq-left .btn-secondary {
+      margin-top: 28px;
+      height: 44px;
+      padding: 12px 18px;
+    }
+    .faq-list {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid #E3E8EF;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(28, 107, 207, 0.40);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 19.2px;
+      font-weight: 700;
+      color: var(--deep-navy);
+    }
+    .faq-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--primary-blue);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(45deg);
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+    .faq-answer {
+      padding: 0 18px 18px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 500;
+      color: var(--body-grey);
+    }
+
+    /* Blog Section */
+    .blog-section {
+      background: #FFFFFF;
+      padding: 100px 24px;
+    }
+    .blog-header {
+      max-width: 760px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .blog-grid {
+      max-width: 1072px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .blog-card {
+      position: relative;
+      height: 450px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--primary-blue);
+      display: block;
+    }
+    .blog-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blog-card:hover .blog-card-img {
+      transform: scale(1.05);
+    }
+    .blog-card-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28, 107, 207, 0) 0%, rgba(28, 107, 207, 0.9) 48.68%, #1C6BCF 100%);
+      z-index: 1;
+    }
+    .blog-card-body {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -44px;
+      z-index: 2;
+      padding: 24px;
+      color: #FFFFFF;
+      transition: transform 0.35s ease-out;
+    }
+    .blog-card:hover .blog-card-body {
+      transform: translateY(-44px);
+    }
+    .blog-date {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+    .blog-title {
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.78px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .blog-excerpt {
+      font-size: 15px;
+      line-height: 21px;
+      color: rgba(255, 255, 255, 0.92);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .blog-discover {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.96px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--deep-navy);
+      padding: 80px 64px 40px;
+      color: #FFFFFF;
+    }
+    .footer-inner {
+      max-width: 1072px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 64px;
+    }
+    .footer-left {
+      max-width: 297px;
+    }
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: #FFFFFF;
+    }
+    .footer-logo svg {
+      width: 30px;
+      height: 30px;
+    }
+    .footer-blurb {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .footer-socials {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-socials a {
+      color: #FFFFFF;
+      transition: opacity 0.2s ease;
+      display: inline-flex;
+    }
+    .footer-socials a:hover {
+      opacity: 0.7;
+    }
+    .footer-socials svg {
+      width: 24px;
+      height: 24px;
+    }
+    .footer .trust-badge {
+      margin-top: 24px;
+      width: 297px;
+      padding: 14px;
+    }
+    .footer .trust-text {
+      font-size: 11px;
+    }
+
+    .footer-right {
+      flex: 1;
+      max-width: 640px;
+    }
+    .footer-heading {
+      font-size: 20px;
+      line-height: 21px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: #FFFFFF;
+    }
+    .footer-services-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 24px;
+      list-style: none;
+    }
+    .footer-services-grid a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 0.2s ease;
+    }
+    .footer-services-grid a:hover {
+      color: var(--light-blue-btn);
+    }
+    .footer-divider {
+      height: 1px;
+      background: var(--footer-divider);
+      margin: 32px 0;
+    }
+    .footer-contact-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .footer-contact-row a:hover {
+      color: var(--light-blue-btn);
+    }
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--footer-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .footer-bottom a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Tablet Breakpoint (810 - 1199px) */
+    @media (max-width: 1199px) {
+      .hero {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 120px;
+      }
+      .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 640px;
+      }
+      .hero-left, .quote-card {
+        max-width: 100%;
+        width: 100%;
+      }
+      .hero-h1 {
+        font-size: 40px;
+        letter-spacing: -1.6px;
+      }
+      .about-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .about-left {
+        max-width: 100%;
+      }
+      .about-right {
+        margin: 88px auto 32px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cta-figure {
+        width: 240px;
+        height: auto;
+        left: 0;
+        opacity: 0.35;
+      }
+      .faq-inner {
+        flex-direction: column;
+      }
+      .faq-left {
+        position: static;
+        max-width: 100%;
+      }
+      .faq-list {
+        max-width: 100%;
+      }
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-top {
+        flex-direction: column;
+        gap: 40px;
+      }
+    }
+
+    /* Nav mobile toggle below 900px */
+    @media (max-width: 900px) {
+      .nav-links, .nav-right {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Breakpoint (< 810px) */
+    @media (max-width: 809px) {
+      .hero {
+        min-height: auto;
+        padding: 120px 20px 40px;
+      }
+      .hero-h1 {
+        font-size: 36px;
+        line-height: 1;
+        letter-spacing: -1.44px;
+      }
+      .section-h2 {
+        font-size: 30px;
+        line-height: 1.12;
+        letter-spacing: -0.9px;
+      }
+      .about-section {
+        padding: 80px 20px;
+      }
+      .about-photo {
+        height: 460px;
+      }
+      .stat-card {
+        width: 158px;
+        height: 172px;
+        padding: 16px;
+      }
+      .stat-value {
+        font-size: 48px;
+      }
+      .stat-card-top {
+        top: -40px;
+        right: -8px;
+      }
+      .stat-card-bottom {
+        left: -8px;
+        bottom: -24px;
+      }
+      .services-section {
+        padding: 80px 20px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-tile {
+        height: 160px;
+      }
+      .testimonial-card {
+        width: 300px;
+      }
+      .cta-section {
+        padding: 64px 20px;
+      }
+      .cta-figure {
+        display: none;
+      }
+      .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cta-call-card, .cta-quote-btn {
+        width: 100%;
+      }
+      .cta-or {
+        text-align: center;
+      }
+      .faq-section, .blog-section {
+        padding: 72px 20px;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .blog-card {
+        height: 420px;
+      }
+      .footer {
+        padding: 64px 20px 32px;
+      }
+      .footer-services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-anim, .hero-anim-form, .hero-bg-img, .stat-card, .cta-figure {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .marquee-window {
+        overflow-x: auto;
+      }
+      .marquee-left, .marquee-right {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" aria-label="CorePlumb Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 16.3C9.2 16.3 11 14.47 11 12.25C11 11.09 10.43 9.99 9.29 9.06C8.15 8.13 7.29 6.75 7 5.3C6.71 6.75 5.86 8.14 4.71 9.06C3.56 9.98 3 11.1 3 12.25C3 14.47 4.8 16.3 7 16.3Z"/>
+          <path d="M12.56 6.6C13.25 5.5 13.74 4.29 14 3.02C14.5 5.52 16 7.92 18 9.52C20 11.12 21 13.02 21 15.02C21.01 17.85 19.32 20.4 16.71 21.49C14.1 22.58 11.09 21.99 9.09 19.99"/>
+        </svg>
+        <span>CorePlumb</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services-grid">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:+15552214456" class="nav-phone">+1 (555) 221-4456</a>
+        <a href="#home" class="btn-primary focus-quote-trigger">
+          <span>Get Free Quote</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#home" class="drawer-link">Home</a>
+    <a href="#services-grid" class="drawer-link">Services</a>
+    <a href="#about" class="drawer-link">About Us</a>
+    <a href="#blog" class="drawer-link">Blog</a>
+    <a href="#testimonials" class="drawer-link">Testimonials</a>
+    <a href="#faq" class="drawer-link">FAQ</a>
+    <a href="tel:+15552214456" class="drawer-phone">+1 (555) 221-4456</a>
+    <a href="#home" class="btn-primary focus-quote-trigger" style="width:100%;">
+      <span>Get Free Quote</span>
+      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <main>
+    <!-- Hero Section (NO blue gradient over hero photo, full color photo) -->
+    <section class="hero" id="home">
+      <div class="hero-bg-wrap">
+        <img
+          src="https://framerusercontent.com/images/XRAGTmdxjMgYRYj40Jp6XsUhP2s.jpg"
+          alt="Plumber hands fitting copper pipes and valves"
+          class="hero-bg-img"
+        />
+        <div class="hero-darkness-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <a href="https://www.trustpilot.com/" target="_blank" rel="noopener noreferrer" class="trust-badge hero-anim hero-anim-1">
+            <div class="trust-badge-left">
+              <div class="trust-avatars">
+                <img src="https://framerusercontent.com/images/gawrkwRyyC40pColKMwnRqzptlI.jpg" alt="Happy customer" />
+                <img src="https://framerusercontent.com/images/GvIIYiCvs1fSYrsqT9kkYqRv4Y.jpg" alt="Happy customer" />
+                <img src="https://framerusercontent.com/images/Oaq3OkXGEqvwFM2Dh3l0EOcXw6s.jpg" alt="Happy customer" />
+              </div>
+              <div class="trust-meta">
+                <div class="trust-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="trust-text">100+ 5 star rating on Trust Pilot</div>
+              </div>
+            </div>
+            <div class="trust-arrow-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+          </a>
+
+          <h1 class="hero-h1 hero-anim hero-anim-2">Dedicated Plumbing &amp; Handyman Services Company</h1>
+          <p class="hero-p hero-anim hero-anim-3">From leaks to installs, CorePlumb™ shows up on time and leaves your place clean. Serving USA.</p>
+        </div>
+
+        <!-- Quote Form Card -->
+        <div class="quote-card hero-anim-form" id="quoteCard">
+          <div class="quote-tabs" role="tablist" aria-label="Customer type">
+            <div class="quote-tab-indicator" id="tabIndicator"></div>
+            <button type="button" role="tab" class="quote-tab" id="tabResidential" aria-selected="true" data-type="residential">Residential</button>
+            <button type="button" role="tab" class="quote-tab" id="tabCommercial" aria-selected="false" data-type="commercial">Commercial</button>
+          </div>
+
+          <div class="quote-body">
+            <form class="quote-form" id="quoteForm" novalidate>
+              <input type="hidden" name="customerType" id="customerType" value="residential" />
+              <div class="honeypot-wrap" aria-hidden="true">
+                <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="one-time-code" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="firstName">First Name</label>
+                  <input class="field-control" id="firstName" name="firstName" type="text" placeholder="Jane" autocomplete="given-name" required />
+                  <div class="field-error" id="errFirstName" role="alert"></div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="lastName">Last Name</label>
+                  <input class="field-control" id="lastName" name="lastName" type="text" placeholder="Smith" autocomplete="family-name" required />
+                  <div class="field-error" id="errLastName" role="alert"></div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="email">Email</label>
+                <input class="field-control" id="email" name="email" type="email" inputmode="email" placeholder="janesmith@email.com" autocomplete="email" required />
+                <div class="field-error" id="errEmail" role="alert"></div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="service">Select Service</label>
+                <div class="select-wrap">
+                  <select class="field-control placeholder-selected" id="service" name="service" required>
+                    <option value="" disabled selected>Select…</option>
+                    <option value="Pipe Installation">Pipe Installation</option>
+                    <option value="Drain Cleaning">Drain Cleaning</option>
+                    <option value="Water Heater Repair">Water Heater Repair</option>
+                    <option value="Emergency Plumbing">Emergency Plumbing</option>
+                    <option value="Bathroom Remodeling">Bathroom Remodeling</option>
+                    <option value="Leak Detection">Leak Detection</option>
+                    <option value="Sewer Line Service">Sewer Line Service</option>
+                    <option value="Water Filtration">Water Filtration</option>
+                    <option value="Sump Pump Services">Sump Pump Services</option>
+                  </select>
+                  <svg class="select-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M 3.5 6 L 8 10.5 L 12.5 6" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="field-error" id="errService" role="alert"></div>
+              </div>
+
+              <button type="submit" class="quote-submit" id="quoteSubmitBtn">Get Free Quote</button>
+            </form>
+
+            <div class="quote-success" id="quoteSuccess" aria-live="polite">
+              <svg class="check-circle-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle class="check-circle-path" cx="24" cy="24" r="21" stroke="#1C6BCF" stroke-width="3" />
+                <path class="check-tick-path" d="M15 24.5L21 30.5L33 18.5" stroke="#1C6BCF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <h3 id="successHeading">Thanks!</h3>
+              <p>We've got your request and will reply within one business hour.</p>
+              <button type="button" class="quote-reset-btn" id="quoteResetBtn">Send another request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choose Us (Expertise) Section -->
+    <section class="about-section" id="about">
+      <div class="about-inner">
+        <div class="about-left reveal">
+          <h2 class="section-h2">Choose Us For Your Plumbing Needs</h2>
+          <p class="about-p">From quick fixes to whole-home water filtration, our crews arrive prepared, explain the work clearly, and leave every space cleaner than they found it.</p>
+          <ul class="about-checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1C6BCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Expert Licensed Plumbers</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1C6BCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Transparent Pricing</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1C6BCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>24/7 Emergency Response</span>
+            </li>
+          </ul>
+          <div class="about-cta">
+            <a href="#home" class="btn-primary focus-quote-trigger">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="about-right reveal">
+          <img
+            src="https://framerusercontent.com/images/pznYmOIZcPm7sbMMOuBMQEJvg.png"
+            alt="Smiling licensed plumber in navy overalls"
+            class="about-photo"
+          />
+
+          <div class="stat-card stat-card-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <div>
+              <div class="stat-value count-up" data-target="100" data-suffix="+">100+</div>
+              <div class="stat-label">5 star rating on Trust Pilot</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-card-bottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+            </svg>
+            <div>
+              <div class="stat-value count-up" data-target="99" data-suffix="%">99%</div>
+              <div class="stat-label">Customer satisfaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services-grid">
+      <div class="services-header reveal">
+        <h2 class="section-h2">Services we Provide</h2>
+        <p>From quick fixes to whole-home water filtration, our crews arrive prepared, explain the work clearly, and leave every space cleaner than they found it.</p>
+      </div>
+
+      <div class="services-grid reveal">
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 15.75V13.5a3 3 0 0 1 3-3h2.25M4.5 15.75V13.5A9 9 0 0 1 13.5 4.5h2.25"/>
+              <rect x="15.75" y="3.75" width="3" height="7.5" rx="0.75"/>
+              <rect x="3.75" y="15.75" width="7.5" height="3" rx="0.75"/>
+              <path d="M10.5 18.75v3M4.5 18.75v3M21.75 4.5h-3M21.75 10.5h-3"/>
+            </svg>
+            <h3 class="service-tile-title">Pipe Installation</h3>
+          </div>
+          <p class="service-tile-desc">New fitting &amp; full repiping for homes and businesses</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.75v16.5M4.5 7.5l15 9M4.5 16.5l15-9"/>
+            </svg>
+            <h3 class="service-tile-title">Drain Cleaning</h3>
+          </div>
+          <p class="service-tile-desc">Fast clearing of clogged sinks, tubs, and main lines</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.25" y="5.25" width="19.5" height="13.5" rx="0.75"/>
+              <path d="M5.25 12h13.5M5.25 9h13.5M5.25 15h.75M9 15h6M18 15h.75"/>
+            </svg>
+            <h3 class="service-tile-title">Water Heater Repair</h3>
+          </div>
+          <p class="service-tile-desc">Install, service &amp; replace tank and tankless units</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21a9 9 0 1 1 9-9"/>
+              <path d="M12 6.75V12l4.5-2.25"/>
+              <circle cx="18" cy="16.5" r="2.25"/>
+              <path d="M15 21c.34-1.29 1.56-2.25 3-2.25s2.66.96 3 2.25"/>
+            </svg>
+            <h3 class="service-tile-title">Emergency Plumbing</h3>
+          </div>
+          <p class="service-tile-desc">24/7 callouts for burst pipes and urgent failures</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.5 9.75h21v3.75a4.5 4.5 0 0 1-4.5 4.5H6a4.5 4.5 0 0 1-4.5-4.5V9.75Z"/>
+              <path d="M6.75 18v2.25M17.25 18v2.25M12.75 9h6v4.5h-6zM5.25 9.75V4.88A1.88 1.88 0 0 1 9 4.5"/>
+            </svg>
+            <h3 class="service-tile-title">Bathroom Remodeling</h3>
+          </div>
+          <p class="service-tile-desc">Fixtures, toilets, showers, and vanity upgrades</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 13.5C19.5 6.75 12 1.5 12 1.5S4.5 6.75 4.5 13.5a7.5 7.5 0 0 0 15 0Z"/>
+              <path d="M12.75 18a4.2 4.2 0 0 0 3.75-3.75"/>
+            </svg>
+            <h3 class="service-tile-title">Leak Detection</h3>
+          </div>
+          <p class="service-tile-desc">Find and fix hidden leaks before they cause damage</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="7.5" r="4.5"/>
+              <path d="M12 12v8.25M3.75 20.25h16.5"/>
+            </svg>
+            <h3 class="service-tile-title">Sewer Line Service</h3>
+          </div>
+          <p class="service-tile-desc">Inspection, repair, and replacement of sewer lines</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 13.5C19.5 6.75 12 1.5 12 1.5S4.5 6.75 4.5 13.5a7.5 7.5 0 0 0 15 0ZM12 1.5v19.5"/>
+            </svg>
+            <h3 class="service-tile-title">Water Filtration</h3>
+          </div>
+          <p class="service-tile-desc">Whole-home filtration and softener installation</p>
+        </a>
+
+        <a href="#home" class="service-tile focus-quote-trigger">
+          <div class="service-tile-top">
+            <svg class="service-tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2.25a3 3 0 0 1 3 3c0 1.1-.73 2.77-1.47 4.17m-3.06 0C9.73 8.02 9 6.36 9 5.25a3 3 0 0 1 3-3ZM12 21.75a3 3 0 0 1-3-3c0-1.1.73-2.77 1.47-4.17m3.06 0c.74 1.4 1.47 3.06 1.47 4.17a3 3 0 0 1-3 3ZM3.5 7.1a3 3 0 0 1 4.12-1.1c.96.55 2.03 2.02 2.87 3.36m0 5.28c-.84 1.34-1.91 2.8-2.87 3.36a3 3 0 1 1-3-5.2c1.38-.8 3.63-.77 5.22-.8m10.66-4.9a3 3 0 0 0-4.12-1.1c-.96.55-2.03 2.02-2.87 3.36m0 5.28c.84 1.34 1.91 2.8 2.87 3.36a3 3 0 1 0 3-5.2c-1.38-.8-3.63-.77-5.22-.8"/>
+            </svg>
+            <h3 class="service-tile-title">Sump Pump Services</h3>
+          </div>
+          <p class="service-tile-desc">Install and repair pumps that keep basements dry and flood-free.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="testimonials-header reveal">
+        <div class="eyebrow">TESTIMONIALS</div>
+        <h2 class="section-h2">Happy Customers Say</h2>
+        <p class="testimonials-subtitle">Warm words from homeowners who trusted us with emergency fixes, upgrades, and cleaner water.</p>
+      </div>
+
+      <div class="marquee-window">
+        <!-- Row 1: Scrolls Left -->
+        <div class="marquee-row marquee-left" id="marqueeRow1"></div>
+        <!-- Row 2: Scrolls Right -->
+        <div class="marquee-row marquee-right" id="marqueeRow2"></div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+      <img src="https://framerusercontent.com/images/lYoUZDPatySIr63Ju1bxj1Qfo.png" alt="" class="cta-bg" />
+      <div class="cta-overlay"></div>
+      <div class="cta-inner">
+        <img
+          src="https://framerusercontent.com/images/aJKu89IQ2KEQADOI8FfrZE2XciI.png"
+          alt="Plumber inspecting checklist"
+          class="cta-figure reveal"
+        />
+        <div class="cta-content reveal">
+          <h2 class="section-h2">Having a problem?<br />We'll fix it today!</h2>
+          <p class="cta-p">Tell us what's happening and we'll confirm the right specialist, arrival window, and upfront estimate.</p>
+          <div class="cta-actions">
+            <a href="tel:+15552214456" class="cta-call-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+              </svg>
+              <div>
+                <div class="cta-call-label">Call Us</div>
+                <div class="cta-call-number">+1 (555) 221-4456</div>
+              </div>
+            </a>
+            <span class="cta-or">Or</span>
+            <a href="#home" class="cta-quote-btn focus-quote-trigger">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="faq-inner">
+        <div class="faq-left reveal">
+          <h2 class="section-h2">Quick Answers To Questions You May Have</h2>
+          <p>Not sure where to start? These are the things homeowners ask before scheduling a service visit.</p>
+          <a href="#home" class="btn-secondary focus-quote-trigger">
+            <span>Contact Us</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="blog">
+      <div class="blog-header reveal">
+        <div class="eyebrow">OUR BLOG</div>
+        <h2 class="section-h2">Stay Up-to-Date with Plumbing Tips and Trends</h2>
+      </div>
+
+      <div class="blog-grid">
+        <a href="#blog" class="blog-card reveal">
+          <img src="https://framerusercontent.com/images/SmYE1W5z8tCRekNLWWn3QaNhaC0.jpg" alt="Plumber working on water heater pipes" class="blog-card-img" />
+          <div class="blog-card-gradient"></div>
+          <div class="blog-card-body">
+            <div class="blog-date">June 24, 2026</div>
+            <h3 class="blog-title">Tankless vs Tank Water Heaters: Which Is Right for You?</h3>
+            <p class="blog-excerpt">Tankless vs tank water heaters compared — cost, efficiency, lifespan, and space. Find out which type is the right fit for your home and budget.</p>
+            <span class="blog-discover">DISCOVER MORE ↗</span>
+          </div>
+        </a>
+
+        <a href="#blog" class="blog-card reveal">
+          <img src="https://framerusercontent.com/images/vOswIrNMG5ICtpnpwRtCIzjN3k.png" alt="Frozen red plumbing valve with icicles" class="blog-card-img" />
+          <div class="blog-card-gradient"></div>
+          <div class="blog-card-body">
+            <div class="blog-date">June 23, 2026</div>
+            <h3 class="blog-title">How to Prevent Frozen Pipes This Winter</h3>
+            <p class="blog-excerpt">Learn how to prevent frozen pipes this winter with simple steps to insulate, seal, and protect your plumbing — plus what to do if a pipe freezes</p>
+            <span class="blog-discover">DISCOVER MORE ↗</span>
+          </div>
+        </a>
+
+        <a href="#blog" class="blog-card reveal">
+          <img src="https://framerusercontent.com/images/SmYE1W5z8tCRekNLWWn3QaNhaC0.jpg" alt="Plumber inspecting cabinet piping" class="blog-card-img" />
+          <div class="blog-card-gradient"></div>
+          <div class="blog-card-body">
+            <div class="blog-date">June 22, 2026</div>
+            <h3 class="blog-title">5 Signs You Need a Plumber Before It's Too Late</h3>
+            <p class="blog-excerpt">Learn the 5 warning signs your home needs a plumber — from low water pressure to high bills. Catch problems early and avoid costly repairs.</p>
+            <span class="blog-discover">DISCOVER MORE ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-left">
+          <a href="#home" class="footer-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 16.3C9.2 16.3 11 14.47 11 12.25C11 11.09 10.43 9.99 9.29 9.06C8.15 8.13 7.29 6.75 7 5.3C6.71 6.75 5.86 8.14 4.71 9.06C3.56 9.98 3 11.1 3 12.25C3 14.47 4.8 16.3 7 16.3Z"/>
+              <path d="M12.56 6.6C13.25 5.5 13.74 4.29 14 3.02C14.5 5.52 16 7.92 18 9.52C20 11.12 21 13.02 21 15.02C21.01 17.85 19.32 20.4 16.71 21.49C14.1 22.58 11.09 21.99 9.09 19.99"/>
+            </svg>
+            <span>CorePlumb</span>
+          </a>
+          <p class="footer-blurb">At CorePlumb, we understand the importance of having a reliable plumbing system.</p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.75 8.25h-1.5A2.25 2.25 0 0 0 12 10.5V21M9 13.5h6"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><circle cx="16.875" cy="7.125" r="1.125" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.75H9l10.5 16.5H15L4.5 3.75Z"/><path d="m10.68 13.46-6.18 6.79M19.5 3.75l-6.18 6.79"/></svg>
+            </a>
+            <a href="https://reddit.com" target="_blank" rel="noopener noreferrer" aria-label="Reddit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.25" cy="3" r="1.5"/><path d="M12 6.75 12.75 2.25l3.03.47M21.39 11.69A2.63 2.63 0 0 0 18.43 8.43C16.71 7.38 14.46 6.75 12 6.75s-4.71.63-6.43 1.68a2.63 2.63 0 1 0-2.96 3.26 5.2 5.2 0 0 0-.36 1.81c0 3.73 4.37 6.75 9.75 6.75s9.75-3.02 9.75-6.75c0-.62-.12-1.24-.36-1.81Z"/><circle cx="8.25" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.75" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M9 16.5c1.88 1 4.13 1 6 0"/></svg>
+            </a>
+          </div>
+
+          <a href="https://www.trustpilot.com/" target="_blank" rel="noopener noreferrer" class="trust-badge">
+            <div class="trust-badge-left">
+              <div class="trust-avatars">
+                <img src="https://framerusercontent.com/images/gawrkwRyyC40pColKMwnRqzptlI.jpg" alt="Customer" />
+                <img src="https://framerusercontent.com/images/GvIIYiCvs1fSYrsqT9kkYqRv4Y.jpg" alt="Customer" />
+                <img src="https://framerusercontent.com/images/Oaq3OkXGEqvwFM2Dh3l0EOcXw6s.jpg" alt="Customer" />
+              </div>
+              <div class="trust-meta">
+                <div class="trust-stars">★★★★★</div>
+                <div class="trust-text">100+ 5 star rating on Trust Pilot</div>
+              </div>
+            </div>
+            <div class="trust-arrow-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <div class="footer-right">
+          <h3 class="footer-heading">Services We Provide</h3>
+          <ul class="footer-services-grid">
+            <li><a href="#services-grid">Pipe Installation</a></li>
+            <li><a href="#services-grid">Emergency Plumbing</a></li>
+            <li><a href="#services-grid">Sewer Line Service</a></li>
+            <li><a href="#services-grid">Drain Cleaning</a></li>
+            <li><a href="#services-grid">Bathroom Remodeling</a></li>
+            <li><a href="#services-grid">Water Filtration</a></li>
+            <li><a href="#services-grid">Water Heater Repair</a></li>
+            <li><a href="#services-grid">Leak Detection</a></li>
+            <li><a href="#services-grid">Sump Pump Services</a></li>
+          </ul>
+
+          <div class="footer-divider"></div>
+
+          <h3 class="footer-heading">Contact Info</h3>
+          <div class="footer-contact-row">
+            <span>123 Main St. Anytown, USA</span>
+            <a href="tel:+15552214456">+1 (555) 221-4456</a>
+            <a href="mailto:info@coreplumb.com">info@coreplumb.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright &copy; <span id="copyrightYear"></span> CorePlumb</span>
+        <a href="#home">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+    // Navbar scroll state
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      if (window.scrollY > 40) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile drawer
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Focus First Name when clicking Get Free Quote / Contact Us
+    document.querySelectorAll('.focus-quote-trigger').forEach(el => {
+      el.addEventListener('click', () => {
+        setTimeout(() => {
+          const fn = document.getElementById('firstName');
+          if (fn) fn.focus({ preventScroll: true });
+        }, 450);
+      });
+    });
+
+    // Quote Form Tabs
+    const tabRes = document.getElementById('tabResidential');
+    const tabCom = document.getElementById('tabCommercial');
+    const tabIndicator = document.getElementById('tabIndicator');
+    const customerTypeInput = document.getElementById('customerType');
+
+    function setTab(type) {
+      const isCom = type === 'commercial';
+      tabRes.setAttribute('aria-selected', String(!isCom));
+      tabCom.setAttribute('aria-selected', String(isCom));
+      tabIndicator.classList.toggle('commercial', isCom);
+      customerTypeInput.value = type;
+    }
+    tabRes.addEventListener('click', () => setTab('residential'));
+    tabCom.addEventListener('click', () => setTab('commercial'));
+    [tabRes, tabCom].forEach(tab => {
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const next = tab === tabRes ? tabCom : tabRes;
+          setTab(next.dataset.type);
+          next.focus();
+        }
+      });
+    });
+
+    // Quote Form Validation & Interactive Preview Submission
+    const form = document.getElementById('quoteForm');
+    const firstName = document.getElementById('firstName');
+    const lastName = document.getElementById('lastName');
+    const email = document.getElementById('email');
+    const service = document.getElementById('service');
+    const submitBtn = document.getElementById('quoteSubmitBtn');
+    const successBox = document.getElementById('quoteSuccess');
+    const successHeading = document.getElementById('successHeading');
+    const resetBtn = document.getElementById('quoteResetBtn');
+    const renderTime = Date.now();
+    const touched = {};
+
+    service.addEventListener('change', () => {
+      service.classList.toggle('placeholder-selected', !service.value);
+    });
+
+    const validators = {
+      firstName: (v) => /^[A-Za-zÀ-ÖØ-öø-ÿ' -]{1,50}$/.test(v.trim()) ? '' : 'Please enter your first name',
+      lastName: (v) => /^[A-Za-zÀ-ÖØ-öø-ÿ' -]{1,50}$/.test(v.trim()) ? '' : 'Please enter your last name',
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email',
+      service: (v) => v ? '' : 'Please choose a service'
+    };
+
+    const errorEls = {
+      firstName: document.getElementById('errFirstName'),
+      lastName: document.getElementById('errLastName'),
+      email: document.getElementById('errEmail'),
+      service: document.getElementById('errService')
+    };
+
+    const inputs = { firstName, lastName, email, service };
+
+    function validateField(name) {
+      const el = inputs[name];
+      const msg = validators[name](el.value);
+      el.classList.toggle('invalid', Boolean(msg));
+      el.setAttribute('aria-invalid', String(Boolean(msg)));
+      errorEls[name].textContent = msg;
+      return !msg;
+    }
+
+    Object.keys(inputs).forEach(name => {
+      const el = inputs[name];
+      el.addEventListener('blur', () => {
+        touched[name] = true;
+        validateField(name);
+      });
+      el.addEventListener(name === 'service' ? 'change' : 'input', () => {
+        if (touched[name]) validateField(name);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('hpWebsite').value) return;
+      if (Date.now() - renderTime < 2000) return;
+
+      let firstInvalid = null;
+      ['firstName', 'lastName', 'email', 'service'].forEach(name => {
+        touched[name] = true;
+        if (!validateField(name) && !firstInvalid) firstInvalid = inputs[name];
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      setTimeout(() => {
+        form.style.display = 'none';
+        successHeading.textContent = `Thanks, ${firstName.value.trim()}!`;
+        successBox.classList.add('active');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get Free Quote';
+      }, 650);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      service.classList.add('placeholder-selected');
+      Object.keys(touched).forEach(k => delete touched[k]);
+      Object.keys(errorEls).forEach(k => {
+        errorEls[k].textContent = '';
+        inputs[k].classList.remove('invalid');
+      });
+      successBox.classList.remove('active');
+      form.style.display = 'flex';
+    });
+
+    // Populate Testimonials Marquee
+    const row1Items = [
+      { quote: "Their crew arrived quickly, explained the leak clearly, and fixed everything the same afternoon. No upselling, no surprises on the bill.", name: "Michael Davis", source: "Review on Google", avatar: "https://framerusercontent.com/images/LTlNHzip8MHrO2JVE2LLGdqpi0A.jpg" },
+      { quote: "Booked online after midnight and had a plumber at the door by 9 AM. The water heater swap was smooth and priced exactly as quoted.", name: "Sarah Thompson", source: "Review on Yelp", avatar: "https://framerusercontent.com/images/to442zuHEdGaow0gjSmNT5yzc.jpg" },
+      { quote: "CorePlumb installed our whole-home filtration system in under four hours. Clean work, clear communication, and easy online payment.", name: "James Carter", source: "Review on Google", avatar: "https://framerusercontent.com/images/v8v51XbpODgo9Cp1mE5csE5J3M.jpg" }
+    ];
+    const row2Items = [
+      { quote: "A burst pipe flooded our basement at 2 AM. CorePlumb had a team here within the hour and saved us from major damage. Absolute heroes.", name: "Emily Rodriguez", source: "Review on Facebook", avatar: "https://framerusercontent.com/images/b7RRa7PNFkFmO1ooARZlEyJbio.jpg" },
+      { quote: "Transparent pricing, no guessing games. They walked me through every step of the re-pipe and left the house spotless. Won't call anyone else.", name: "Robert Kim", source: "Review on HomeAdvisor", avatar: "https://framerusercontent.com/images/kwPQKPtChEqqEllORLhNsXng.jpg" },
+      { quote: "Third time using CorePlumb — for a clog, a leak, and now a full bathroom re-pipe. Consistent quality every single time. Highly recommend.", name: "Linda Peters", source: "Review on Yelp", avatar: "https://framerusercontent.com/images/WSG9zO2gwuXvFGlvYx1WZH4numg.jpg" }
+    ];
+
+    function buildMarquee(containerId, items) {
+      const container = document.getElementById(containerId);
+      const repeated = [...items, ...items, ...items, ...items];
+      const track = document.createElement('div');
+      track.className = 'marquee-track';
+      track.innerHTML = repeated.map(item => `
+        <article class="testimonial-card">
+          <div>
+            <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial-quote" style="margin-top:10px;">${item.quote}</p>
+          </div>
+          <div class="testimonial-author">
+            <img src="${item.avatar}" alt="${item.name}" loading="lazy" />
+            <div>
+              <div class="testimonial-name">${item.name}</div>
+              <div class="testimonial-source">${item.source}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      container.appendChild(track);
+    }
+    buildMarquee('marqueeRow1', row1Items);
+    buildMarquee('marqueeRow2', row2Items);
+
+    // Populate FAQ Accordion
+    const faqs = [
+      { q: "What are the benefits of water filtration?", a: "Cleaner taste, fewer mineral deposits, and better protection for appliances, fixtures, and pipes.", open: true },
+      { q: "How quickly can you arrive?", a: "Emergency calls are prioritized. Most local visits can be scheduled the same day or the next morning." },
+      { q: "Do you provide estimates first?", a: "Yes. We give you a clear, upfront estimate before any work starts, so there are no surprises on the bill." },
+      { q: "What payment methods do you accept?", a: "We accept all major credit and debit cards, cash, and checks. Financing options are also available for larger jobs — just ask." },
+      { q: "Are your plumbers licensed and insured?", a: "Yes — every plumber on our team is fully licensed and insured. You're protected, and the work meets local code, every time." },
+      { q: "Do you offer 24/7 emergency service?", a: "Yes. Burst pipes and major leaks don't wait, so we're on call day and night for urgent plumbing emergencies." },
+      { q: "What areas do you serve?", a: "We serve New York and the surrounding areas. Not sure if you're in our zone? Give us a call and we'll confirm right away." },
+      { q: "Do you guarantee your work?", a: "Absolutely. We back every job with a workmanship guarantee — if something isn't right, we'll make it right." }
+    ];
+
+    const faqList = document.getElementById('faqList');
+    faqs.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'faq-item' + (item.open ? ' open' : '');
+      card.innerHTML = `
+        <button type="button" class="faq-trigger" aria-expanded="${Boolean(item.open)}" aria-controls="faq-panel-${idx}">
+          <span>${item.q}</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="faq-panel" id="faq-panel-${idx}">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">${item.a}</div>
+          </div>
+        </div>
+      `;
+      card.querySelector('.faq-trigger').addEventListener('click', () => {
+        const isOpen = card.classList.toggle('open');
+        card.querySelector('.faq-trigger').setAttribute('aria-expanded', String(isOpen));
+      });
+      faqList.appendChild(card);
+    });
+
+    // Scroll reveal + Count-up stats
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1400;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          countObserver.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+
+      document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
